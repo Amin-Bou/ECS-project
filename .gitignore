@@ -1,10 +1,7 @@
 # **REACT**
 /node_modules
-# testing
 /coverage
-# production
 /build
-# misc
 .DS_Store
 .env.local
 .env.development.local
@@ -14,12 +11,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-
-
-CLAUDE.md
+*.md 
 
 # **TERRAFORM**
-
 .terraform/
 *.tfstate
 *.tfstate.*
@@ -32,11 +26,7 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 .terraform.tfstate.lock.info
-# Include override files you do wish to add to version control using negated pattern
-# !example_override.tf
-# Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
-# example: *tfplan*
-
-# Ignore CLI configuration files
+!example_override.tf
+*tfplan*
 .terraformrc
 terraform.rc
