@@ -1,9 +1,9 @@
 resource "aws_ecs_service" "tc_service" {
-  name            = "fargate_tc"
-  launch_type     = "FARGATE"
-  cluster         = var.cluster_id
-  task_definition = var.task_definition_arn
-  desired_count   = 3
+  name                              = "fargate_tc"
+  launch_type                       = "FARGATE"
+  cluster                           = var.cluster_id
+  task_definition                   = var.task_definition_arn
+  desired_count                     = 3
   health_check_grace_period_seconds = 90
   # ^^^ Allows the tasks to fully boot up 
   # iam_role        = aws_iam_role.foo.arn
@@ -16,7 +16,7 @@ resource "aws_ecs_service" "tc_service" {
   }
 
   network_configuration {
-    subnets = [var.subnet_private_1_id, var.subnet_private_2_id]
+    subnets         = [var.subnet_private_1_id, var.subnet_private_2_id]
     security_groups = [var.ecs_task_sg_id]
   }
 

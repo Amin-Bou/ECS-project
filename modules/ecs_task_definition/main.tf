@@ -6,8 +6,8 @@ resource "aws_ecs_task_definition" "tc_task_def" {
   network_mode             = "awsvpc"
 
   # Task-level resources
-  cpu    = 256  
-  memory = 512  
+  cpu    = 256
+  memory = 512
 
   # IAM roles
   execution_role_arn = var.task_exec_role_arn
@@ -24,7 +24,7 @@ resource "aws_ecs_task_definition" "tc_task_def" {
         {
           containerPort = 3000
           # hostPort      = 8080
-          protocol      = "tcp"
+          protocol = "tcp"
         }
       ]
 
@@ -38,7 +38,7 @@ resource "aws_ecs_task_definition" "tc_task_def" {
         }
       }
 
-    
+
       # Health check
       healthCheck = {
         command     = ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"]

@@ -8,4 +8,6 @@ resource "aws_ecr_repository" "backend_ecr" {
   encryption_configuration {
     encryption_type = "AES256"
   }
+
+  force_delete = true
 }

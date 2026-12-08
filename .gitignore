@@ -18,6 +18,7 @@ Project requirements.md
 /aws/*
 CLAUDE.md
 awscliv2.zip
+/docs/*
 
 # **TERRAFORM**
 .terraform/

@@ -1,14 +1,14 @@
 resource "aws_vpc" "main" {
-  cidr_block = var.cidr_range_vpc
+  cidr_block           = var.cidr_range_vpc
   enable_dns_hostnames = true
-  enable_dns_support = true
+  enable_dns_support   = true
 }
 
 #SUBNETS
 
 resource "aws_subnet" "subnet_public_1" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.cidr_subnet_public_1
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.cidr_subnet_public_1
   availability_zone = var.az1
   tags = {
     Name = "pub_sub_1"
@@ -16,8 +16,8 @@ resource "aws_subnet" "subnet_public_1" {
 }
 
 resource "aws_subnet" "subnet_public_2" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.cidr_subnet_public_2
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.cidr_subnet_public_2
   availability_zone = var.az2
   tags = {
     Name = "pub_sub_2"
@@ -25,8 +25,8 @@ resource "aws_subnet" "subnet_public_2" {
 }
 
 resource "aws_subnet" "subnet_private_1" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.cidr_subnet_private_1
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.cidr_subnet_private_1
   availability_zone = var.az1
   tags = {
     Name = "priv_sub_1"
@@ -34,8 +34,8 @@ resource "aws_subnet" "subnet_private_1" {
 }
 
 resource "aws_subnet" "subnet_private_2" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.cidr_subnet_private_2
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.cidr_subnet_private_2
   availability_zone = var.az2
   tags = {
     Name = "priv_sub_2"
@@ -73,7 +73,7 @@ resource "aws_nat_gateway" "nat_gw_pub_1" {
 }
 
 resource "aws_eip" "nat_pub_1" {
-  domain   = "vpc"
+  domain = "vpc"
 }
 
 #NATGW PUBLIC_2
@@ -90,7 +90,7 @@ resource "aws_nat_gateway" "nat_gw_pub_2" {
 }
 
 resource "aws_eip" "nat_pub_2" {
-  domain   = "vpc"
+  domain = "vpc"
 }
 
 #PUBLIC ROUTE TABLE
@@ -125,7 +125,7 @@ resource "aws_route_table" "rt_private_1" {
   vpc_id = aws_vpc.main.id
 
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block     = "0.0.0.0/0"
     nat_gateway_id = aws_nat_gateway.nat_gw_pub_1.id
   }
 
@@ -146,7 +146,7 @@ resource "aws_route_table" "rt_private_2" {
   vpc_id = aws_vpc.main.id
 
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block     = "0.0.0.0/0"
     nat_gateway_id = aws_nat_gateway.nat_gw_pub_2.id
   }
 

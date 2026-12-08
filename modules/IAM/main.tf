@@ -11,7 +11,7 @@ resource "aws_iam_policy" "Task_Exec_policy" {
     Statement = [
       {
         Action = [
-          "ecr:GetAuthorizationToken", 
+          "ecr:GetAuthorizationToken",
           "ecr:BatchGetImage",
           "ecr:GetDownloadUrlForLayer",
           "ecr:BatchCheckLayerAvailability"
@@ -26,15 +26,15 @@ resource "aws_iam_policy" "Task_Exec_policy" {
         Effect   = "Allow"
         Resource = "*"
       },
-                  {
-                      "Effect": "Allow",
-                      "Action": [
-                          "ecr:GetAuthorizationToken",
-                          "logs:CreateLogStream",
-                          "logs:PutLogEvents"
-                      ],
-                      "Resource": "*"
-                  },
+      {
+        "Effect" : "Allow",
+        "Action" : [
+          "ecr:GetAuthorizationToken",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents"
+        ],
+        "Resource" : "*"
+      },
     ]
   })
 }
@@ -43,7 +43,7 @@ resource "aws_iam_policy" "Task_Exec_policy" {
 #IAM role & attachment
 
 resource "aws_iam_role" "task_exec_role" {
-  name = "Task-execution-role"
+  name               = "Task-execution-role"
   assume_role_policy = data.aws_iam_policy_document.assume_role.json
 }
 
@@ -72,34 +72,34 @@ data "aws_iam_policy_document" "assume_role" {
 resource "aws_iam_policy" "state_lock_policy" {
   name        = "state-lock-policy"
   description = "Permissions for identities running Terraform to access S3 state and lock files"
-  
+
   policy = jsonencode({
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "s3:ListBucket",
-      "Resource": "arn:aws:s3:::ecs-terraform-state-ab-2026",
-      "Condition": {
-        "StringEquals": {
-          "s3:prefix": "terraform/"
+    "Version" : "2012-10-17",
+    "Statement" : [
+      {
+        "Effect" : "Allow",
+        "Action" : "s3:ListBucket",
+        "Resource" : "arn:aws:s3:::ecs-terraform-state-ab-2026",
+        "Condition" : {
+          "StringEquals" : {
+            "s3:prefix" : "terraform/"
+          }
         }
+      },
+      {
+        "Effect" : "Allow",
+        "Action" : ["s3:GetObject", "s3:PutObject"],
+        "Resource" : [
+          "arn:aws:s3:::ecs-terraform-state-ab-2026/terraform/state"
+        ]
+      },
+      {
+        "Effect" : "Allow",
+        "Action" : ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+        "Resource" : [
+        "arn:aws:s3:::ecs-terraform-state-ab-2026/terraform/state.tflock"]
       }
-    },
-    {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject", "s3:PutObject"],
-      "Resource": [
-        "arn:aws:s3:::ecs-terraform-state-ab-2026/terraform/state"
-      ]
-    },
-    {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
-      "Resource": [
-        "arn:aws:s3:::ecs-terraform-state-ab-2026/terraform/state.tflock" ]
-  }
-  ]
+    ]
   })
 
 }
@@ -108,9 +108,9 @@ resource "aws_iam_policy" "state_lock_policy" {
 
 resource "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
-  
+
   client_id_list = ["sts.amazonaws.com"]
-  
+
   thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]
 }
 
@@ -134,7 +134,7 @@ data "aws_iam_policy_document" "github_assume_role" {
 
     condition {
       test     = "StringEquals" #StringEquals is more restrictive which is better in this case
-      variable = "token.actions.githubusercontent.com:aud"
+      variable = "token.actions.githubusercontent.com:sub"
       values   = ["sts.amazonaws.com"]
     }
   }
@@ -143,8 +143,8 @@ data "aws_iam_policy_document" "github_assume_role" {
 #Github_role
 
 resource "aws_iam_role" "github_role" {
-  name = "Github-role"
-  description = "Github role for state file access"
+  name               = "Github-role"
+  description        = "Github role for state file access"
   assume_role_policy = data.aws_iam_policy_document.github_assume_role.json
 }
 

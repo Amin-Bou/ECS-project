@@ -5,7 +5,7 @@ resource "aws_alb" "alb" {
   security_groups    = [var.alb_sg_id]
   subnets            = [var.subnet_public_1_id, var.subnet_public_2_id]
 
-  enable_deletion_protection = true
+  enable_deletion_protection = false
 
   # access_logs {
   #   bucket  = var.s3_bucket_id

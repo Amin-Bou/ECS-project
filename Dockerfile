@@ -12,6 +12,8 @@ RUN mkdir build
 # used /app/build to acquire the dependency needed for serve command
 COPY --from=builder /app/build /app/build 
 RUN yarn global add serve
+RUN apk add curl
+# used -n flag to ignore unnecessary strict linting protocals
 CMD ["serve", "-s", "-n", "build"]
 EXPOSE 3000
 
