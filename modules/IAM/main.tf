@@ -127,14 +127,14 @@ data "aws_iam_policy_document" "github_assume_role" {
     }
 
     condition {
-      test     = "StringLike"
-      variable = "token.actions.githubusercontent.com:repository"
-      values   = ["Amin-Bou/ECS-Project"]
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:Amin-Bou/ECS-project:ref:refs/heads/main"] #replace with your own specific repo and branch
     }
 
     condition {
       test     = "StringEquals" #StringEquals is more restrictive which is better in this case
-      variable = "token.actions.githubusercontent.com:sub"
+      variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
   }
