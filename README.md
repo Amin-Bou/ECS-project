@@ -2,7 +2,7 @@
 
 Hosting AWS's open source Threat Composer app on ECS Fargate, built by hand first (ClickOps) and then with Terraform.
 
-This is my first assignment on the [CoderCo](https://github.com/codercohq/ecs-assignment) course. So far I've built the infrastructure by clicking through the AWS console, then rebuilt it in Terraform. CI/CD is next.
+This is my first project on the [CoderCo](https://github.com/codercohq/ecs-assignment) course. So far I've built the infrastructure by clicking through the AWS console, then rebuilt it in Terraform. CI/CD is next.
 
 ![Threat Composer running at ecs.aminbourenane.com](images/app-live.png)
 
