@@ -46,6 +46,10 @@ The ECR repository Terraform created:
 
 ![ECR private repository](images/ecr-repository.png)
 
+The running website:
+
+![1797538901628](image/README/1797538901628.jpg)
+
 ## 3. CI/CD (what I plan to do)
 
 None of this is written yet. I'm writing the workflows myself, in this order:

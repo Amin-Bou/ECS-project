@@ -1,0 +1,30 @@
+name: Terraform Lint
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'modules/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'modules/**'
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./modules
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: hashicorp/setup-terraform@v4
+    - name: Terraform checks
+      run: |
+        terraform fmt -check
+        terraform init -input=false -backend=false
+        terraform validate -no-color
+
