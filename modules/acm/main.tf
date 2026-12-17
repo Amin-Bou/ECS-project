@@ -3,7 +3,7 @@ resource "aws_acm_certificate" "alb_cert" {
   validation_method = "DNS"
 
   tags = {
-    Environment = "test-ecs-acm"
+    Environment = "test-ecs"
   }
 
   lifecycle {
